@@ -4,6 +4,10 @@ const hasFinePointer = () => window.matchMedia('(pointer: fine)').matches;
 function initScrollProgressAndNav() {
   const bar = document.getElementById('scroll-progress');
   const nav = document.getElementById('site-nav');
+  const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
+  const spySections = ['proyectos', 'servicios', 'sobre-mi', 'stack', 'contacto']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
   const parallaxEls = prefersReduced() ? [] : [...document.querySelectorAll('[data-parallax]')];
 
   let ticking = false;
@@ -18,6 +22,21 @@ function initScrollProgressAndNav() {
       nav.classList.toggle('shadow-sm', scrollY > 24);
       nav.classList.toggle('shadow-ink/5', scrollY > 24);
     }
+    if (navLinks.length && spySections.length) {
+      const triggerY = Math.min(200, window.innerHeight * 0.35);
+      let activeId = null;
+      for (const sec of spySections) {
+        if (sec.getBoundingClientRect().top <= triggerY) {
+          activeId = sec.id;
+        }
+      }
+      if (max > 0 && scrollY >= max - 24) {
+        activeId = 'contacto';
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle('is-active', activeId !== null && a.getAttribute('href') === `#${activeId}`);
+      });
+    }
     if (parallaxEls.length) {
       const vh = window.innerHeight;
       parallaxEls.forEach((el) => {
@@ -30,44 +49,16 @@ function initScrollProgressAndNav() {
     }
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
-  update();
-}
-
-function initScrollSpy() {
-  const links = [...document.querySelectorAll('.nav-link[href^="#"]')];
-  if (!links.length || !('IntersectionObserver' in window)) return;
-
-  const sections = links
-    .map((a) => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
-
-  const setActive = (id) => {
-    links.forEach((a) => {
-      a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
-    });
+  const scheduleUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    },
-    { rootMargin: '-30% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] }
-  );
-
-  sections.forEach((s) => observer.observe(s));
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  update();
 }
 
 function initSpotlights() {
@@ -137,7 +128,6 @@ function initBuenosAiresClock() {
 
 export function initMotion() {
   initScrollProgressAndNav();
-  initScrollSpy();
   initSpotlights();
   initMagnetic();
   initProjectTilt();
