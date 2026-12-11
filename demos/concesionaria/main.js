@@ -6,6 +6,7 @@ import '@fontsource/sora/latin-600.css';
 import '@fontsource/sora/latin-700.css';
 import './style.css';
 import { inject } from '@vercel/analytics';
+import { initNav } from '../../src/modules/nav.js';
 import { mountWhatsAppButton, whatsappUrl } from '../../src/modules/whatsapp.js';
 
 const IMG = '/demos/concesionaria/img';
@@ -82,6 +83,7 @@ document.querySelectorAll('[data-filter]').forEach((group) => {
       b.classList.toggle('bg-white', active);
       b.classList.toggle('text-neutral-950', active);
       b.classList.toggle('border-white', active);
+      b.classList.toggle('border-white/20', !active);
     });
     renderGrid();
   });
@@ -126,6 +128,7 @@ simPlazo.addEventListener('click', (e) => {
     b.classList.toggle('bg-emerald-400', active);
     b.classList.toggle('text-neutral-950', active);
     b.classList.toggle('border-emerald-400', active);
+    b.classList.toggle('border-white/20', !active);
   });
   renderSim();
 });
@@ -137,7 +140,9 @@ const formModel = document.getElementById('td-modelo');
 formModel.innerHTML = models.map((m) => `<option value="${m.id}">${m.nombre}</option>`).join('');
 
 const fecha = document.getElementById('td-fecha');
-const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+const nextDay = new Date();
+nextDay.setDate(nextDay.getDate() + 1);
+const tomorrow = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, '0')}-${String(nextDay.getDate()).padStart(2, '0')}`;
 fecha.min = tomorrow;
 fecha.value = tomorrow;
 
@@ -174,18 +179,7 @@ grid.addEventListener('click', (e) => {
 
 /* ---------- Menú mobile ---------- */
 
-const menuBtn = document.getElementById('menu-btn');
-const menu = document.getElementById('menu');
-menuBtn.addEventListener('click', () => {
-  const open = menu.classList.toggle('hidden') === false;
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-menu.querySelectorAll('a').forEach((a) =>
-  a.addEventListener('click', () => {
-    menu.classList.add('hidden');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  })
-);
+initNav({ menuId: 'menu' });
 
 const WA_MSG = 'Hola Matías! Vi la demo de Orbe Motors y me interesa una web así para mi concesionaria.';
 mountWhatsAppButton({ message: WA_MSG, label: '¿Querés esta web? Hablá con Matías', shortLabel: 'Quiero esta web' });

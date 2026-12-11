@@ -1,5 +1,30 @@
 export const projects = [
   {
+    id: 'zona-autos',
+    nombre: 'Zona Autos Argentina',
+    tipo: 'Plataforma automotriz',
+    anio: '2026',
+    rol: 'Proyecto freelance',
+    stack: ['HTML', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+    descripcion:
+      'Sitio mobile first para concesionaria multimarca en Bariloche: buscador por marca, catálogo con fichas técnicas, reseñas de Google Maps y consultas por WhatsApp, con performance A+ en GTmetrix.',
+    imagen: '/img/zona-autos',
+    imagenExt: 'jpg',
+    link: 'https://www.zonaautosarg.com/',
+  },
+  {
+    id: 'naro',
+    nombre: 'NARO',
+    tipo: 'Sistema de gestión gastronómica con IA',
+    anio: '2026',
+    rol: 'Producto propio · Demo funcional',
+    stack: ['JavaScript', 'Firebase', 'Claude API'],
+    descripcion:
+      'Punto de venta y pantalla de cocina sincronizados en tiempo real, facturación electrónica AFIP y Jaken, un asistente con IA que analiza ventas y avisa antes de que falte stock.',
+    imagen: '/img/naro-card',
+    link: 'https://gastro-ia-one.vercel.app/landing.html',
+  },
+  {
     id: 'orbe-motors',
     nombre: 'Orbe Motors',
     tipo: 'Demo · Sitio para concesionaria de autos',
@@ -24,28 +49,17 @@ export const projects = [
     link: '/demos/usados/',
   },
   {
-    id: 'naro',
-    nombre: 'NARO',
-    tipo: 'Sistema de gestión gastronómica con IA',
+    id: 'bruma-cafe',
+    nombre: 'Bruma Café',
+    tipo: 'Demo · Sitio editorial para cafetería de especialidad',
     anio: '2026',
-    rol: 'Producto propio · Demo funcional',
-    stack: ['JavaScript', 'Firebase', 'Claude API'],
+    rol: 'Proyecto demo',
+    stack: ['Next.js', 'CSS', 'JavaScript', 'Lenis'],
     descripcion:
-      'Punto de venta y pantalla de cocina sincronizados en tiempo real, facturación electrónica AFIP y Jaken, un asistente con IA que analiza ventas y avisa antes de que falte stock.',
-    imagen: '/img/naro-card',
-    link: 'https://gastro-ia-one.vercel.app/landing.html',
-  },
-  {
-    id: 'zona-autos',
-    nombre: 'Zona Autos Argentina',
-    tipo: 'Plataforma automotriz',
-    anio: '2026',
-    rol: 'Proyecto freelance',
-    stack: ['HTML', 'CSS3', 'JavaScript', 'Tailwind CSS'],
-    descripcion:
-      'Sitio mobile first optimizado para carga rápida: performance A+ en GTmetrix. Un proyecto enfocado en que el usuario encuentre lo que busca sin esperar.',
-    imagen: '/img/zona-autos',
-    link: 'https://www.zonaautosarg.com/',
+      'Sitio editorial para una cafetería de origen y tostadero: carta de cafés por lote, secciones de espacios y catas guiadas, animaciones ligadas al scroll y formulario de comunidad.',
+    imagen: '/img/bruma-cafe',
+    imagenExt: 'jpg',
+    link: 'https://bruma-cafe-rust.vercel.app/',
   },
   {
     id: 'learning-english',
@@ -62,13 +76,14 @@ export const projects = [
   {
     id: 'espresso-master',
     nombre: 'Espresso Master',
-    tipo: 'Calculadora y temporizador',
+    tipo: 'Calculadora, temporizador y asistente',
     anio: null,
     rol: 'Proyecto propio',
     stack: ['JavaScript', 'Local Storage'],
     descripcion:
-      'Herramienta de una sola pantalla que calcula proporciones en tiempo real, cronometra procesos y guarda un historial local. Pensada para usarse rápido desde el celular.',
-    imagen: null,
+      'Herramienta de una sola pantalla que calcula proporciones de espresso en tiempo real, cronometra la extracción, responde dudas sobre el shot y guarda un historial local.',
+    imagen: '/img/espresso-master',
+    imagenExt: 'jpg',
     link: 'https://brew-espresso.vercel.app/',
   },
 ];

@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  @apply bg-paper text-ink font-sans antialiased;
+  @apply bg-paper text-ink font-sans antialiased overflow-x-clip;
 }
 
 ::selection {
@@ -29,6 +29,125 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.05em;
+    margin-top: -0.05em;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .hero-line-inner {
+    display: inline-block;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: heroReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) forwards;
+  }
+
+  .project-divider {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal].is-visible .project-divider {
+    transform: scaleX(1);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link.is-active {
+    @apply text-accent;
+  }
+
+  .spotlight-surface {
+    position: relative;
+  }
+
+  .spotlight-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 30%),
+      var(--spot-color, rgba(47, 69, 232, 0.07)),
+      transparent 70%
+    );
+  }
+
+  .spotlight-surface[data-spot='on']::before {
+    opacity: 1;
+  }
+
+  .spotlight-dark {
+    --spot-color: rgba(154, 166, 255, 0.09);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 36s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .magnetic {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .stack-item {
+    @apply flex items-baseline justify-between gap-4 py-2.5 border-b border-ink/10 transition-all duration-300;
+  }
+
+  .stack-item:hover {
+    @apply border-accent/40 pl-2 text-accent;
+  }
+}
+
+@keyframes heroReveal {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,5 +158,20 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .hero-line-inner {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+  .project-divider {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .spotlight-surface::before {
+    display: none;
   }
 }

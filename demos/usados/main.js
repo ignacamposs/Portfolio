@@ -7,6 +7,7 @@ import '@fontsource/bricolage-grotesque/latin-700.css';
 import '@fontsource/bricolage-grotesque/latin-800.css';
 import './style.css';
 import { inject } from '@vercel/analytics';
+import { initNav } from '../../src/modules/nav.js';
 import { mountWhatsAppButton, whatsappUrl } from '../../src/modules/whatsapp.js';
 
 const IMG = '/demos/usados/img';
@@ -133,6 +134,7 @@ function setSoloFavs(on) {
   favToggle.classList.toggle('bg-[#c2410c]', on);
   favToggle.classList.toggle('text-white', on);
   favToggle.classList.toggle('border-[#c2410c]', on);
+  favToggle.classList.toggle('border-black/15', !on);
   render();
 }
 favToggle.addEventListener('click', () => setSoloFavs(!state.soloFavs));
@@ -325,18 +327,7 @@ wizard.addEventListener('submit', (e) => e.preventDefault());
 
 /* ---------- Menú mobile ---------- */
 
-const menuBtn = document.getElementById('menu-btn');
-const menu = document.getElementById('menu');
-menuBtn.addEventListener('click', () => {
-  const open = menu.classList.toggle('hidden') === false;
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-menu.querySelectorAll('a').forEach((a) =>
-  a.addEventListener('click', () => {
-    menu.classList.add('hidden');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  })
-);
+initNav({ menuId: 'menu' });
 
 const WA_MSG = 'Hola Matías! Vi la demo de Garage Sur y me interesa una web así para mi agencia.';
 const waBtn = mountWhatsAppButton({ message: WA_MSG, label: '¿Querés esta web? Hablá con Matías', shortLabel: 'Quiero esta web' });

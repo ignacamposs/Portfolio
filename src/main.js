@@ -12,6 +12,7 @@ import { initScrollReveal } from './modules/scroll-reveal.js';
 import { mountProjects } from './modules/projects.js';
 import { projects } from './data/projects.js';
 import { mountWhatsAppButton, whatsappUrl } from './modules/whatsapp.js';
+import { initMotion } from './modules/motion.js';
 
 const projectsContainer = document.getElementById('proyectos-list');
 if (projectsContainer) {
@@ -25,12 +26,14 @@ const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
 const WA_MSG = 'Hola Matías! Vi tu portfolio y quiero consultarte por una web.';
-mountWhatsAppButton({ message: WA_MSG });
+const waFloat = mountWhatsAppButton({ message: WA_MSG });
+waFloat.classList.add('magnetic');
 document.querySelectorAll('[data-whatsapp]').forEach((a) => {
   a.href = whatsappUrl(a.dataset.whatsapp || WA_MSG);
 });
 
 initNav();
 initScrollReveal();
+initMotion();
 
 inject();

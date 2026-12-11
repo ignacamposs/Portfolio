@@ -14,23 +14,25 @@
 
     <meta name="description" content="Front-End Developer en Buenos Aires. Construyo interfaces rápidas, claras y responsive con HTML, CSS, JavaScript y Tailwind CSS.">
     <meta property="og:title" content="Matías Ignacio Campos | Front-End Developer">
-    <meta property="og:description" content="Front-End Developer en Buenos Aires. Webs rápidas para concesionarias y agencias de autos: mirá los proyectos y probá las demos.">
+    <meta property="og:description" content="Front-End Developer en Buenos Aires. Sitios web y aplicaciones rápidas, claras y a medida para tu negocio: mirá los proyectos y probá las demos.">
     <meta property="og:type" content="website">
 </head>
 <body>
 
+    <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2px] bg-accent z-[110] origin-left scale-x-0 pointer-events-none"></div>
+
     <a href="#proyectos" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-ink focus:text-paper-100 focus:px-4 focus:py-2 focus:rounded">Saltar al contenido</a>
 
-    <nav class="fixed top-0 w-full z-[100] bg-paper/85 backdrop-blur-md border-b border-ink/10">
+    <nav id="site-nav" class="fixed top-0 w-full z-[100] bg-paper/85 backdrop-blur-md border-b border-ink/10 transition-shadow duration-300">
         <div class="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
-            <a href="#" class="font-display text-2xl leading-none py-2">Matías Campos</a>
+            <a href="#" class="font-display text-2xl leading-none py-2 transition-colors hover:text-accent">Matías Campos</a>
             <!-- Desktop menu -->
             <div class="hidden md:flex items-center gap-8 text-sm">
-                <a href="#proyectos" class="text-ink-700 transition-colors hover:text-accent">Proyectos</a>
-                <a href="#servicios" class="text-ink-700 transition-colors hover:text-accent">Servicios</a>
-                <a href="#sobre-mi" class="text-ink-700 transition-colors hover:text-accent">Sobre mí</a>
-                <a href="#stack" class="text-ink-700 transition-colors hover:text-accent">Stack</a>
-                <a href="#contacto" class="text-paper-100 bg-ink px-4 py-2 rounded-full transition-colors hover:bg-accent">Contacto</a>
+                <a href="#proyectos" class="nav-link text-ink-700 transition-colors hover:text-accent">Proyectos</a>
+                <a href="#servicios" class="nav-link text-ink-700 transition-colors hover:text-accent">Servicios</a>
+                <a href="#sobre-mi" class="nav-link text-ink-700 transition-colors hover:text-accent">Sobre mí</a>
+                <a href="#stack" class="nav-link text-ink-700 transition-colors hover:text-accent">Stack</a>
+                <a href="#contacto" class="magnetic text-paper-100 bg-ink px-4 py-2 rounded-full transition-colors hover:bg-accent">Contacto</a>
             </div>
             <!-- Mobile hamburger -->
             <button id="menu-btn" class="md:hidden p-2 -mr-2" aria-label="Abrir menú" aria-controls="mobile-menu">
@@ -53,32 +55,59 @@
     </nav>
 
     <main>
-        <header class="max-w-6xl mx-auto px-6 pt-40 md:pt-48 pb-24 md:pb-32">
-            <p class="inline-flex items-center gap-2 font-mono text-xs text-ink-500 mb-10" data-reveal>
-                <span class="relative flex h-2 w-2">
-                    <span class="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 animate-ping motion-reduce:animate-none"></span>
-                    <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
-                </span>
-                Abierto a oportunidades · Buenos Aires, AR
-            </p>
-            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-tight mb-10 max-w-5xl [transition-delay:100ms]" data-reveal>
-                Front-End Developer que construye interfaces <em class="text-accent">rápidas y claras.</em>
-            </h1>
-            <div class="grid md:grid-cols-12 gap-8 items-end [transition-delay:200ms]" data-reveal>
-                <p class="md:col-span-6 text-lg md:text-xl text-ink-700 leading-relaxed">
-                    Soy Matías Ignacio Campos. Diseño y desarrollo sitios y aplicaciones web con HTML, CSS,
-                    JavaScript y Tailwind CSS, cuidando la performance, la accesibilidad y cada detalle en mobile.
+        <header class="spotlight-surface overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6 pt-40 md:pt-48 pb-24 md:pb-32">
+                <p class="inline-flex items-center gap-2 font-mono text-xs text-ink-500 mb-10">
+                    <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 animate-ping motion-reduce:animate-none"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+                    </span>
+                    Abierto a oportunidades · Buenos Aires, AR
                 </p>
-                <div class="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
-                    <a href="#proyectos" class="inline-flex items-center gap-2 text-sm font-medium text-paper-100 bg-ink px-6 py-3 rounded-full transition-colors hover:bg-accent">
-                        Ver proyectos <span aria-hidden="true">↓</span>
-                    </a>
-                    <a href="/cv.pdf" download class="inline-flex items-center gap-2 text-sm font-medium px-6 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">
-                        Descargar CV
-                    </a>
+                <h1 class="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-tight mb-10 max-w-5xl">
+                    <span class="hero-line"><span class="hero-line-inner" style="--delay: 0ms">Front-End Developer</span></span>
+                    <span class="hero-line"><span class="hero-line-inner" style="--delay: 100ms">que construye interfaces</span></span>
+                    <span class="hero-line"><span class="hero-line-inner" style="--delay: 200ms"><em class="text-accent">rápidas y claras.</em></span></span>
+                </h1>
+                <div class="grid md:grid-cols-12 gap-8 items-end [transition-delay:220ms]" data-reveal>
+                    <p class="md:col-span-6 text-lg md:text-xl text-ink-700 leading-relaxed">
+                        Soy Matías Ignacio Campos. Diseño y desarrollo sitios y aplicaciones web con HTML, CSS,
+                        JavaScript, Next.js y Tailwind CSS, cuidando la performance, la accesibilidad y cada detalle en mobile.
+                    </p>
+                    <div class="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
+                        <a href="#proyectos" class="magnetic inline-flex items-center gap-2 text-sm font-medium text-paper-100 bg-ink px-6 py-3 rounded-full transition-colors hover:bg-accent">
+                            Ver proyectos <span aria-hidden="true">↓</span>
+                        </a>
+                        <a href="/cv.pdf" download class="magnetic inline-flex items-center gap-2 text-sm font-medium px-6 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">
+                            Descargar CV
+                        </a>
+                    </div>
                 </div>
             </div>
         </header>
+
+        <div class="marquee border-y border-ink/10 py-3.5 overflow-hidden bg-paper-100/60" aria-label="Enfoque de trabajo">
+            <div class="marquee-track font-mono text-xs uppercase tracking-[0.18em] text-ink-500">
+                <div class="flex items-center gap-8 pr-8">
+                    <span>Interfaces rápidas</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>Mobile first</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>De Bariloche a Buenos Aires</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>Diseño a medida</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>97–100 en Lighthouse</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>Integración con IA</span><span class="text-accent" aria-hidden="true">·</span>
+                    <span>Código limpio</span><span class="text-accent" aria-hidden="true">·</span>
+                </div>
+                <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+                    <span>Interfaces rápidas</span><span class="text-accent">·</span>
+                    <span>Mobile first</span><span class="text-accent">·</span>
+                    <span>De Bariloche a Buenos Aires</span><span class="text-accent">·</span>
+                    <span>Diseño a medida</span><span class="text-accent">·</span>
+                    <span>97–100 en Lighthouse</span><span class="text-accent">·</span>
+                    <span>Integración con IA</span><span class="text-accent">·</span>
+                    <span>Código limpio</span><span class="text-accent">·</span>
+                </div>
+            </div>
+        </div>
 
         <section id="proyectos" class="max-w-6xl mx-auto px-6 py-20">
             <div class="flex items-baseline justify-between mb-4" data-reveal>
@@ -89,29 +118,29 @@
         </section>
 
 
-        <section id="servicios" class="bg-ink text-paper-100">
+        <section id="servicios" class="spotlight-surface spotlight-dark bg-ink text-paper-100 overflow-hidden">
             <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
                 <p class="font-mono text-xs text-ink-300 mb-6" data-reveal>Servicios</p>
                 <h2 class="font-display text-4xl sm:text-5xl md:text-6xl leading-[1] mb-6 max-w-3xl [transition-delay:80ms]" data-reveal>
-                    Webs para concesionarias y <em class="text-[#9aa6ff]">agencias de autos.</em>
+                    Sitios y aplicaciones web <em class="text-[#9aa6ff]">pensados para tu negocio.</em>
                 </h2>
                 <p class="text-lg text-paper-100/75 max-w-2xl mb-16 [transition-delay:160ms]" data-reveal>
-                    La mayoría de tus clientes te van a encontrar desde el celular. Diseño sitios que cargan rápido,
-                    muestran tu stock con claridad y convierten cada visita en una consulta.
+                    La mayoría de tus clientes te van a encontrar desde el celular. Diseño y desarrollo sitios que cargan rápido,
+                    comunican tu propuesta con claridad y convierten cada visita en una consulta.
                 </p>
 
                 <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-paper-100/10 rounded-xl overflow-hidden mb-16" data-reveal>
                     <li class="bg-ink p-7">
-                        <h3 class="text-lg font-medium mb-2">Catálogo con filtros</h3>
-                        <p class="text-paper-100/70 text-sm leading-relaxed">Tus autos con fotos, precio y datos clave. Filtros por marca, precio, carrocería o caja.</p>
+                        <h3 class="text-lg font-medium mb-2">Catálogos y cartas claras</h3>
+                        <p class="text-paper-100/70 text-sm leading-relaxed">Tus productos o servicios con fotos, precios y datos clave. Filtros y buscadores para encontrar rápido lo que buscan.</p>
                     </li>
                     <li class="bg-ink p-7">
                         <h3 class="text-lg font-medium mb-2">Consultas por WhatsApp</h3>
-                        <p class="text-paper-100/70 text-sm leading-relaxed">Cada auto y cada formulario llevan directo a tu WhatsApp, con el modelo ya escrito en el mensaje.</p>
+                        <p class="text-paper-100/70 text-sm leading-relaxed">Botones y formularios conectados directo a tu WhatsApp, con el motivo o producto ya escrito en el mensaje.</p>
                     </li>
                     <li class="bg-ink p-7">
-                        <h3 class="text-lg font-medium mb-2">Herramientas que venden</h3>
-                        <p class="text-paper-100/70 text-sm leading-relaxed">Simulador de cuotas, tasación de usados, comparador o reserva de test drive, según tu negocio.</p>
+                        <h3 class="text-lg font-medium mb-2">Funciones a medida</h3>
+                        <p class="text-paper-100/70 text-sm leading-relaxed">Calculadoras, simuladores, comparadores, reservas o integración con IA, según lo que necesite tu proyecto.</p>
                     </li>
                     <li class="bg-ink p-7">
                         <h3 class="text-lg font-medium mb-2">Rápida en el celular</h3>
@@ -131,7 +160,7 @@
                     <div class="md:col-span-7" data-reveal>
                         <h3 class="font-mono text-xs text-ink-300 mb-6">Cómo trabajamos</h3>
                         <ol class="space-y-5">
-                            <li class="flex gap-5"><span class="font-display text-3xl text-[#9aa6ff] leading-none w-8">1</span><div><p class="font-medium">Charlamos</p><p class="text-sm text-paper-100/70">Me contás cómo vendés y qué necesitás que haga la web.</p></div></li>
+                            <li class="flex gap-5"><span class="font-display text-3xl text-[#9aa6ff] leading-none w-8">1</span><div><p class="font-medium">Charlamos</p><p class="text-sm text-paper-100/70">Me contás sobre tu proyecto o negocio y qué necesitás que logre la web.</p></div></li>
                             <li class="flex gap-5"><span class="font-display text-3xl text-[#9aa6ff] leading-none w-8">2</span><div><p class="font-medium">Te muestro una propuesta</p><p class="text-sm text-paper-100/70">Un diseño con tu marca para que veas cómo va a quedar antes de avanzar.</p></div></li>
                             <li class="flex gap-5"><span class="font-display text-3xl text-[#9aa6ff] leading-none w-8">3</span><div><p class="font-medium">Desarrollo y ajustes</p><p class="text-sm text-paper-100/70">La construyo y la ajustamos juntos hasta que quede como querés.</p></div></li>
                             <li class="flex gap-5"><span class="font-display text-3xl text-[#9aa6ff] leading-none w-8">4</span><div><p class="font-medium">Publicación</p><p class="text-sm text-paper-100/70">Queda online y lista para compartir con tus clientes.</p></div></li>
@@ -140,13 +169,14 @@
                     <div class="md:col-span-5 md:pl-6 [transition-delay:100ms]" data-reveal>
                         <div class="rounded-2xl bg-paper-100 text-ink p-7">
                             <p class="font-display text-3xl leading-tight mb-3">Pedí tu presupuesto sin cargo.</p>
-                            <p class="text-sm text-ink-700 mb-6">Contame de tu concesionaria y te respondo a la brevedad.</p>
-                            <a href="#" data-whatsapp="Hola Matías! Tengo una concesionaria/agencia y quiero pedir presupuesto para una web." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full text-sm font-semibold text-white bg-[#15803d] px-6 py-3.5 rounded-full transition-colors hover:bg-[#166534]">
+                            <p class="text-sm text-ink-700 mb-6">Contame qué estás buscando y te respondo a la brevedad.</p>
+                            <a href="#" data-whatsapp="Hola Matías! Vi tu portfolio y quiero pedir presupuesto para una web." target="_blank" rel="noopener noreferrer" class="magnetic flex items-center justify-center gap-2 w-full text-sm font-semibold text-white bg-[#15803d] px-6 py-3.5 rounded-full transition-colors hover:bg-[#166534]">
                                 Escribime por WhatsApp
                             </a>
-                            <div class="flex gap-3 mt-3">
-                                <a href="/demos/concesionaria/" class="flex-1 text-center text-sm font-medium px-4 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">Demo 0 km</a>
-                                <a href="/demos/usados/" class="flex-1 text-center text-sm font-medium px-4 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">Demo usados</a>
+                            <div class="grid grid-cols-3 gap-2 mt-3">
+                                <a href="/demos/concesionaria/" class="text-center text-xs sm:text-sm font-medium px-2 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">Demo 0 km</a>
+                                <a href="/demos/usados/" class="text-center text-xs sm:text-sm font-medium px-2 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">Demo usados</a>
+                                <a href="https://bruma-cafe-rust.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-center text-xs sm:text-sm font-medium px-2 py-3 rounded-full border border-ink/20 transition-colors hover:border-accent hover:text-accent">Demo café</a>
                             </div>
                         </div>
                     </div>
@@ -157,14 +187,23 @@
         <section id="sobre-mi" class="max-w-6xl mx-auto px-6 py-24 md:py-32">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 items-start">
                 <div class="md:col-span-4 [transition-delay:80ms]" data-reveal>
-                    <img src="/img/foto-sm.webp" srcset="/img/foto-sm.webp 480w, /img/foto-md.webp 720w, /img/foto-lg.webp 960w" sizes="(min-width: 768px) 360px, 100vw" alt="Matías Ignacio Campos" width="960" height="1200" class="w-full aspect-[4/5] object-cover rounded-lg" loading="lazy" decoding="async">
+                    <figure data-parallax="0.05">
+                        <div class="overflow-hidden rounded-xl ring-1 ring-ink/10 bg-paper-200">
+                            <img src="/img/foto-sm.webp" srcset="/img/foto-sm.webp 480w, /img/foto-md.webp 720w, /img/foto-lg.webp 960w" sizes="(min-width: 768px) 360px, 100vw" alt="Matías Ignacio Campos" width="960" height="1200" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-[1.03]" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between font-mono text-[11px] text-ink-500">
+                            <span>Matías I. Campos</span>
+                            <span>Bariloche → Buenos Aires</span>
+                        </figcaption>
+                    </figure>
                 </div>
                 <div class="md:col-span-7 md:col-start-6">
                     <h2 class="font-display text-4xl md:text-5xl mb-10" data-reveal>Sobre mí</h2>
                     <div class="space-y-6 text-lg text-ink-700 leading-relaxed [transition-delay:80ms]" data-reveal>
                         <p>
-                            Soy desarrollador front-end autodidacta. Aprendo con documentación oficial, cursos y,
-                            sobre todo, construyendo proyectos propios que resuelven problemas reales.
+                            Soy desarrollador front-end autodidacta. Empecé en Bariloche y hoy vivo en Buenos Aires;
+                            aprendo con documentación oficial, cursos y, sobre todo, construyendo productos y sitios
+                            para negocios reales.
                         </p>
                         <p>
                             Trabajo de forma iterativa: <span class="text-ink font-medium">construyo, mido, ajusto y vuelvo a probar</span>
@@ -176,14 +215,18 @@
                         </p>
                     </div>
 
-                    <dl class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-6 [transition-delay:160ms]" data-reveal>
+                    <dl class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 [transition-delay:160ms]" data-reveal>
+                        <div class="border-t border-ink/15 pt-3">
+                            <dt class="font-mono text-xs text-ink-500 mb-1">Origen</dt>
+                            <dd>Bariloche, AR</dd>
+                        </div>
                         <div class="border-t border-ink/15 pt-3">
                             <dt class="font-mono text-xs text-ink-500 mb-1">Ubicación</dt>
                             <dd>Buenos Aires, AR</dd>
                         </div>
                         <div class="border-t border-ink/15 pt-3">
                             <dt class="font-mono text-xs text-ink-500 mb-1">Idiomas</dt>
-                            <dd>Español · Inglés · Portugués</dd>
+                            <dd>ES · EN · PT</dd>
                         </div>
                         <div class="border-t border-ink/15 pt-3">
                             <dt class="font-mono text-xs text-ink-500 mb-1">Foco</dt>
@@ -199,36 +242,37 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
                 <div data-reveal>
                     <h3 class="font-mono text-xs text-ink-500 mb-5">Lenguajes</h3>
-                    <ul class="space-y-3 text-xl">
-                        <li>HTML5</li>
-                        <li>CSS3</li>
-                        <li>JavaScript</li>
+                    <ul class="text-xl">
+                        <li class="stack-item"><span>HTML5</span><span class="font-mono text-[11px] text-ink-500">01</span></li>
+                        <li class="stack-item"><span>CSS3</span><span class="font-mono text-[11px] text-ink-500">02</span></li>
+                        <li class="stack-item"><span>JavaScript</span><span class="font-mono text-[11px] text-ink-500">03</span></li>
                     </ul>
                 </div>
                 <div class="[transition-delay:80ms]" data-reveal>
                     <h3 class="font-mono text-xs text-ink-500 mb-5">Herramientas</h3>
-                    <ul class="space-y-3 text-xl">
-                        <li>Tailwind CSS</li>
-                        <li>Vite</li>
-                        <li>Git &amp; GitHub</li>
-                        <li>Firebase</li>
-                        <li>Vercel</li>
+                    <ul class="text-xl">
+                        <li class="stack-item"><span>Tailwind CSS</span><span class="font-mono text-[11px] text-ink-500">01</span></li>
+                        <li class="stack-item"><span>Next.js</span><span class="font-mono text-[11px] text-ink-500">02</span></li>
+                        <li class="stack-item"><span>Vite</span><span class="font-mono text-[11px] text-ink-500">03</span></li>
+                        <li class="stack-item"><span>Git &amp; GitHub</span><span class="font-mono text-[11px] text-ink-500">04</span></li>
+                        <li class="stack-item"><span>Firebase</span><span class="font-mono text-[11px] text-ink-500">05</span></li>
+                        <li class="stack-item"><span>Vercel</span><span class="font-mono text-[11px] text-ink-500">06</span></li>
                     </ul>
                 </div>
                 <div class="[transition-delay:160ms]" data-reveal>
                     <h3 class="font-mono text-xs text-ink-500 mb-5">Cómo trabajo</h3>
-                    <ul class="space-y-3 text-xl">
-                        <li>Mobile first</li>
-                        <li>Performance</li>
-                        <li>Accesibilidad</li>
-                        <li>Integración con IA</li>
+                    <ul class="text-xl">
+                        <li class="stack-item"><span>Mobile first</span><span class="font-mono text-[11px] text-ink-500">01</span></li>
+                        <li class="stack-item"><span>Performance</span><span class="font-mono text-[11px] text-ink-500">02</span></li>
+                        <li class="stack-item"><span>Accesibilidad</span><span class="font-mono text-[11px] text-ink-500">03</span></li>
+                        <li class="stack-item"><span>Integración con IA</span><span class="font-mono text-[11px] text-ink-500">04</span></li>
                     </ul>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer id="contacto" class="bg-ink text-paper-100">
+    <footer id="contacto" class="spotlight-surface spotlight-dark bg-ink text-paper-100 overflow-hidden">
         <div class="max-w-6xl mx-auto px-6 pt-24 md:pt-32 pb-24 sm:pb-10">
             <p class="font-mono text-xs text-ink-300 mb-6" data-reveal>Contacto</p>
             <h2 class="font-display text-5xl sm:text-6xl md:text-7xl leading-[1] mb-12 max-w-4xl [transition-delay:80ms]" data-reveal>
@@ -239,17 +283,22 @@
                 <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">&#8599;</span>
             </a>
             <div class="mt-8 [transition-delay:220ms]" data-reveal>
-                <a href="#" data-whatsapp target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#15803d] px-6 py-3.5 rounded-full transition-colors hover:bg-[#166534]">
+                <a href="#" data-whatsapp target="_blank" rel="noopener noreferrer" class="magnetic inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#15803d] px-6 py-3.5 rounded-full transition-colors hover:bg-[#166534]">
                     WhatsApp · 294 470-2059
                 </a>
             </div>
 
-            <div class="mt-24 md:mt-32 pt-8 border-t border-paper-100/15 flex flex-col sm:flex-row justify-between gap-6 text-sm">
-                <p class="text-ink-300">© <span id="year">2026</span> Matías Ignacio Campos</p>
-                <div class="flex gap-8">
+            <div class="mt-24 md:mt-32 pt-8 border-t border-paper-100/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 text-sm">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-300">
+                    <p>© <span id="year">2026</span> Matías Ignacio Campos</p>
+                    <span aria-hidden="true" class="text-paper-100/20">·</span>
+                    <span id="ar-time" class="font-mono text-xs text-ink-300/80"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-8">
                     <a href="https://www.linkedin.com/in/matias-ignacio-campos-a71837376/" target="_blank" rel="noopener noreferrer" class="inline-block py-2 transition-colors hover:text-ink-300">LinkedIn</a>
                     <a href="https://github.com/ignacamposs" target="_blank" rel="noopener noreferrer" class="inline-block py-2 transition-colors hover:text-ink-300">GitHub</a>
                     <a href="/cv.pdf" download class="inline-block py-2 px-2 -mx-1 transition-colors hover:text-ink-300">CV</a>
+                    <a href="#" class="inline-block py-2 font-mono text-xs text-ink-300 transition-colors hover:text-paper-100">Volver arriba ↑</a>
                 </div>
             </div>
         </div>
